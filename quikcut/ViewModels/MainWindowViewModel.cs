@@ -1,4 +1,6 @@
-﻿using System.Reflection;
+﻿// yes, this code does use an ai-generated boilerplate
+
+using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -11,20 +13,18 @@ public partial class MainWindowViewModel : ObservableObject
 
     public MainWindowViewModel()
     {
-        // Reads <Version> from your .csproj at runtime
         var version = Assembly.GetExecutingAssembly()
                           .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
                           ?.InformationalVersion
-                          ?.Split('+')[0] // Strips git commit hash if .NET SDK appends one
+                          ?.Split('+')[0]
                       ?? "0.1.0";
 
         WindowTitle = $"QuikCut v{version}";
     }
-
-    // Generates a 'NewProjectCommand' that your XAML Button can bind to
+    
     [RelayCommand]
     private void NewProject()
     {
-        // Logic to open a file picker or switch to the timeline view
+        // new project logic
     }
 }
