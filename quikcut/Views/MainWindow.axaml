@@ -6,7 +6,7 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="quikcut.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        Title="{Binding WindowTitle}">
+        Title="{Binding }">
     
     <Design.DataContext>
         <vm:MainWindowViewModel />
