@@ -3,27 +3,91 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:quikcut.ViewModels"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="550"
         x:Class="quikcut.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        Title="{Binding }">
-    
+        Title="{Binding WindowTitle}"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+
     <Design.DataContext>
         <vm:MainWindowViewModel />
     </Design.DataContext>
+    
+    <Grid RowDefinitions="Auto,*,Auto" Margin="32,28,32,16">
 
-    <StackPanel Spacing="10" VerticalAlignment="Center">
-        <Border Margin="5" CornerRadius="10">
-            <TextBlock Margin="5"
-                       HorizontalAlignment="Center"
-                       FontSize="24"
-                       Text="QuikCut" />
-        </Border>
+        <!-- Row 0: Title pinned at top -->
+        <TextBlock Grid.Row="0"
+                   Text="QuikCut"
+                   FontSize="36"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,20" />
+        
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="32" Margin="0,0,12,16">
 
-        <Button HorizontalAlignment="Center"
-                Background="SlateBlue"
-                Command="{Binding NewProjectCommand}">
-            New Project
-        </Button>
-    </StackPanel>
+                <!-- Action buttons (scroll away when scrolling down) -->
+                <StackPanel Orientation="Horizontal"
+                            Spacing="12"
+                            HorizontalAlignment="Center"
+                            Margin="0,40,0,20">
+                    <Button Background="SlateBlue"
+                            Padding="20,10"
+                            Command="{Binding NewProjectCommand}">
+                        New Project
+                    </Button>
+                    <Button Padding="20,10"
+                            Command="{Binding OpenSettingsCommand}">
+                        Settings
+                    </Button>
+                </StackPanel>
+                
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Projects"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Opacity="0.85" />
+
+                    <ItemsControl ItemsSource="{Binding RecentProjects}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ProjectItem">
+                                <Border Width="180"
+                                        Height="120"
+                                        Margin="0,0,14,14"
+                                        CornerRadius="8"
+                                        Background="#25FFFFFF"
+                                        Padding="12"
+                                        Cursor="Hand">
+                                    <StackPanel VerticalAlignment="Bottom" Spacing="2">
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontWeight="SemiBold"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding LastModified}"
+                                                   FontSize="11"
+                                                   Opacity="0.6" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+        
+        <TextBlock Grid.Row="2"
+                   Text="{Binding VersionText}"
+                   HorizontalAlignment="Right"
+                   FontSize="12"
+                   Opacity="0.5"
+                   Margin="0,8,0,0" />
+    </Grid>
 </Window>

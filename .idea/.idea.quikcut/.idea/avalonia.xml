@@ -4,6 +4,7 @@
     <option name="projectPerEditor">
       <map>
         <entry key="quikcut/App.axaml" value="quikcut/quikcut.csproj" />
+        <entry key="quikcut/Views/MainWindow.axaml" value="quikcut/quikcut.csproj" />
       </map>
     </option>
   </component>
